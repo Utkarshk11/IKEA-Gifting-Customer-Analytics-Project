@@ -1,136 +1,373 @@
-# IKEA Gifting: Customer Analytics and RFM Segmentation
+# 🛍️ IKEA Gifting – Customer Analytics & RFM Segmentation
 
-*An end to end data analytics project using SQL, Python, and Power BI*
+### An End-to-End Data Analytics Project Using Excel, SQL Server, Python & Power BI
 
-**Author:** Mansi Goel | YouTube: [Mansi G.](https://www.youtube.com/@Mansi.goel.offical) | Analytics Engineer
-
----
-
-## Disclaimer
-
-**IKEA Gifting** is a fictional company name created for this educational portfolio project. It is not affiliated with, endorsed by, or representative of the real IKEA corporation in any way. All financial figures, customer counts, and business metrics shown in this project are derived entirely from a public, anonymized transactional dataset and do not reflect any real company's actual performance. The IKEA visual branding used in the dashboard is for design and storytelling purposes only.
+Transforming 1M+ retail transactions into actionable business insights through data cleaning, customer segmentation, churn analysis, and interactive business intelligence dashboards.
 
 ---
 
-## Project Overview
+## 📌 Project Overview
 
-This project simulates a real world analytics engagement for a fictional UK based gifting and home decor ecommerce brand, **IKEA Gifting**. The goal was to take raw, messy transactional data all the way through to a decision ready business intelligence dashboard, using the same workflow a data analyst would follow inside a real company: define the business problem first, clean and validate the data in SQL, build the analytical logic in Python, and deliver the insight through an interactive Power BI report.
+This project focuses on analyzing customer purchasing behavior for a fictional UK-based e-commerce and gifting retailer, **IKEA Gifting**.
 
-Built as part of a public tutorial series to teach **SQL, Python, and Power BI together as one connected skillset**, rather than as three isolated topics.
+The objective is to identify valuable customers, understand purchasing patterns, analyze customer churn, and discover opportunities to improve customer retention and business performance.
 
----
+The project follows a complete end-to-end data analytics lifecycle, starting with business requirement gathering and data exploration, followed by data cleaning, transformation, RFM segmentation, churn analysis, and interactive dashboard development.
 
-## My Thinking Process
-
-Most portfolio projects start with a dataset and work backward to a question. I reversed that. I started by writing a **Business Requirements Document** before touching any data, forcing myself to define exactly what business decision this analysis needed to support. Every technical step after that traces back to one of the questions in that document.
-
-I also deliberately chose a dataset that's less commonly used in existing tutorials (Online Retail II instead of the more saturated Olist dataset), and chose to genuinely clean the data rather than use a pre cleaned version, so this project includes real data quality problems: mixed date formats, invalid row types, duplicate transactions, and missing customer identifiers. Solving these is a large part of what this project actually demonstrates.
+**The project demonstrates how Excel, SQL Server, Python, and Power BI can work together to transform raw transactional data into meaningful business insights.**
 
 ---
 
-## Business Problem
+## ⚠️ Disclaimer
 
-The business wants to identify its most valuable customers and reduce churn among customers who are at risk of leaving. Leadership currently has no structured view of customer value, so retention efforts are reactive instead of targeted.
+IKEA Gifting is a fictional company name used exclusively for this educational portfolio project. This project is not affiliated with or endorsed by the real IKEA corporation.
 
-## Business Questions Answered
-
-- Who are our most valuable customers, and how much revenue do they actually contribute?
-- Which customers have gone quiet and are at risk of churning?
-- How does customer value and retention trend across time, by month, quarter, and year?
-- How does customer value and churn differ across geographic markets?
-- What specific, concrete actions should the business take for each customer segment?
-
-## Key Findings
-
-- **Champions** represent roughly 22% of the customer base but generate close to **68% of total revenue** — a clear 80/20 concentration.
-- Overall churn sits at **50.86%** (90 day inactivity threshold), indicating retention is a significant, not marginal, business risk.
-- Average customer value varies sharply by segment, from a few hundred for Lost customers to several thousand for Champions.
-- Revenue shows clear seasonal spikes in Q4, consistent with a gifting focused product category.
+All business metrics and financial figures are calculated from the publicly available Online Retail II dataset and do not represent IKEA's actual business performance.
 
 ---
 
-## Data Source
+## 🎯 Business Problem
 
-**Online Retail II**, UCI Machine Learning Repository, donated by Daqing Chen. A real, anonymized transactional dataset from a UK based, non store online retailer selling all occasion gift ware, covering December 2009 to December 2011. 1,067,371 raw transaction rows across two sheets. Licensed under Creative Commons Attribution 4.0 International.
+The business wants to understand customer purchasing behavior and identify opportunities to improve customer retention.
 
-## Tools and Tech Stack
+However, it lacks a structured approach to identifying high-value customers, monitoring customer churn, and understanding revenue contributions across different customer segments.
 
-| Tool | Purpose in this project |
+The analysis aims to answer the following business questions:
+
+- Who are the most valuable customers?
+- Which customer segments generate the highest revenue?
+- How many customers are at risk of churning?
+- What percentage of customers have become inactive?
+- How does revenue change over time?
+- Which countries contribute the most revenue?
+- What customer retention strategies can improve business performance?
+
+---
+
+## 🛠️ Tools & Technologies
+
+| Tool / Technology | Purpose |
 |---|---|
-| SQL Server / SSMS | Data import, cleaning, deduplication, and exploratory querying on the full 1M+ row dataset |
-| Python (pandas) | RFM calculation, customer scoring, segmentation logic, and churn flagging |
-| Jupyter Notebook | Interactive development environment for the Python analysis |
-| Power BI Desktop | Three page interactive dashboard: executive summary and RFM deep dive |
-| DAX | Measures for customer counts, revenue totals, and average customer value |
-
-## Core Concepts Demonstrated
-
-- **RFM Analysis** — scoring customers on Recency, Frequency, and Monetary value to quantify customer worth on a comparable scale
-- **Customer Segmentation** — translating raw RFM scores into business meaningful groups (Champions, Loyal, At Risk, New, Needs Attention, Lost)
-- **Churn Definition and Flagging** — applying a fixed inactivity threshold to identify customers at risk of lapsing
-- **Data Quality Handling** — resolving mixed date formats, invalid type conversions, and duplicate detection using SQL window functions
-- **Dimensional Modeling for BI** — structuring a single unified table so multiple report pages can share one clean source without manual relationships
-- **Interactive BI Design** — slicers, bookmark based toggles, and a multi page navigation structure inside Power BI
+| Microsoft Excel | Initial data exploration, cleaning, validation, and preparation |
+| SQL Server | Data import, transformation, cleaning, deduplication, and data exploration |
+| SQL Server Management Studio (SSMS) | Executing SQL queries and managing databases |
+| Python | Customer segmentation and churn analysis |
+| Pandas | Data manipulation, RFM calculations, and customer scoring |
+| Jupyter Notebook | Python development and analysis |
+| Anaconda | Python environment management |
+| Power BI Desktop | Interactive dashboard development and data visualization |
+| DAX | Creating calculated measures and business KPIs |
+| Canva | Designing dashboard backgrounds |
 
 ---
 
-## Project Workflow
+## 📂 Dataset Information
 
-**Step 1 — Business Requirements Document.** Defined scope, business questions, key definitions, and success criteria before any data work began.
+**Dataset:** Online Retail II
 
-**Step 2 — SQL, Data Cleaning and Exploration.** Imported both raw sheets into SQL Server, corrected data types, resolved a mixed date format issue affecting over half the dataset, removed 32,907 exact duplicate rows, and validated row counts at every step against the published UCI total.
+**Source:** UCI Machine Learning Repository
 
-**Step 3 — Python, RFM Segmentation.** Loaded the cleaned data into pandas, calculated Recency, Frequency, and Monetary value per customer, scored each customer on a 1 to 5 scale per dimension, and assigned each of the 5,881 customers to one of six segments. Added a 90 day churn flag.
+**Dataset Period:** December 2009 – December 2011
 
-**Step 4 — Power BI, Dashboard Build.** Merged the segmentation results back onto transaction level data to create a single analysis ready table, then built a three page report.
+**Industry:** E-commerce & Retail
+
+**Total Raw Records:** 1,067,371+
+
+The dataset contains historical transactional information from a UK-based online retailer selling gifts and household products.
+
+### Key Dataset Columns
+
+| Column | Description |
+|---|---|
+| Invoice | Unique transaction invoice number |
+| StockCode | Product identification code |
+| Description | Product description |
+| Quantity | Number of items purchased |
+| InvoiceDate | Transaction date and time |
+| Price | Unit price of the product |
+| Customer ID | Unique customer identifier |
+| Country | Customer's country |
 
 ---
 
-## Dashboard Structure
+## 🔄 Project Workflow
 
-**Page 1 — Home:** project title, navigation to the two report pages, and a glossary defining Recency, Frequency, Monetary, and Churned %.
+The project is divided into four major analytical stages.
 
-**Page 2 — Business Overview:** total customers, total revenue, churn %, and average customer value as headline KPIs, with a revenue/customer toggle, segment breakdowns, and month/quarter/year trend views. Filterable by month, quarter, year, country, segment, and churn status.
+### 1️⃣ Business Requirements Document (BRD)
 
-**Page 3 — RFM Analysis:** a segment performance summary table showing customer count, revenue, and average R/F/M score per segment, average customer value by segment, and churn % trended over time.
+Started by understanding the business problem and preparing a Business Requirements Document before working with the dataset.
+
+Activities:
+- Defined business objectives and project scope.
+- Identified key business questions.
+- Documented analytical requirements.
+- Identified important business KPIs.
+- Studied the dataset and its structure.
+- Established customer segmentation and churn definitions.
+
+### 2️⃣ Data Cleaning & Preparation – Excel and SQL Server
+
+**Microsoft Excel:**
+- Explored the raw transaction datasets.
+- Identified missing values and duplicate records.
+- Checked inconsistent data entries and formatting.
+- Used filtering, sorting, and validation techniques.
+- Performed initial data quality checks.
+
+**SQL Server (SSMS):**
+
+Imported two historical datasets:
+- Online_Retail_1
+- Online_Retail_2
+
+Performed the following operations:
+
+- Created a SQL database and imported both datasets.
+- Verified the total number of imported records.
+- Combined historical datasets using `UNION ALL`.
+- Converted data types using `TRY_CONVERT`.
+- Handled missing values using `COALESCE`.
+- Validated date and price conversions.
+- Checked missing Customer IDs.
+- Identified negative and zero quantities.
+- Checked missing product descriptions.
+- Identified exact duplicate transactions.
+- Removed 32,907 duplicate rows.
+- Created the final cleaned dataset.
+- Exported the cleaned data for Python analysis.
+
+**SQL Concepts Used:**
+
+`CREATE DATABASE` | `SELECT` | `WHERE` | `CASE WHEN` | `COALESCE` | `TRY_CONVERT` | `UNION ALL` | `ROW_NUMBER()` | `GROUP BY` | `HAVING`
+
+### 3️⃣ Customer Segmentation & Churn Analysis – Python
+
+Used Python, Pandas, and Jupyter Notebook to perform customer-level analysis.
+
+**Activities:**
+
+- Imported the cleaned dataset into Jupyter Notebook.
+- Performed data filtering and preprocessing.
+- Calculated Recency, Frequency, and Monetary values.
+- Assigned RFM scores to individual customers.
+- Created customer segments based on RFM scores.
+- Identified inactive customers using a 90-day threshold.
+- Calculated customer churn indicators.
+- Merged customer segmentation results with transaction-level data.
+- Exported the final analytical dataset to Excel for Power BI.
+
+**RFM Analysis:**
+
+| Metric | Description |
+|---|---|
+| Recency (R) | Number of days since the customer's last purchase |
+| Frequency (F) | Total number of purchases made by the customer |
+| Monetary (M) | Total amount spent by the customer |
+
+**Customer Segments Identified:**
+
+| Segment | Description |
+|---|---|
+| Champions | Highest-value and most engaged customers |
+| Loyal Customers | Customers who purchase frequently |
+| At Risk | Previously active customers who have become inactive |
+| New Customers | Recently acquired customers |
+| Needs Attention | Customers showing declining engagement |
+| Lost Customers | Customers with extended purchase inactivity |
+
+**Churn Definition:**
+
+Customers who have not made a purchase for more than 90 days are classified as churned for this analysis.
+
+### 4️⃣ Interactive Dashboard Development – Power BI
+
+Developed a three-page interactive Power BI dashboard to present business performance and customer analytics.
+
+**Dashboard Pages:**
+
+**🏠 Page 1 – Home**
+- Project introduction.
+- Dashboard navigation.
+- Key metrics glossary.
+- Definitions of Recency, Frequency, Monetary, Customer Value, and Churn.
+  
+  <img width="1447" height="811" alt="Screenshot 2026-12-06 202703" src="https://github.com/user-attachments/assets/61fe6708-c4a7-45f3-a45d-aef6adbda4ef" />
+
+
+**📊 Page 2 – Business Overview**
+- Total Revenue.
+- Total Customers.
+- Customer Churn Percentage.
+- Average Customer Value.
+- Revenue and customer trends.
+- Customer segment performance.
+- Country-level analysis.
+- Customer and revenue toggle.
+
+<img width="1311" height="817" alt="Screenshot 2026-12-06 202802" src="https://github.com/user-attachments/assets/97039a0d-0153-4e57-8baa-bb3074e7a654" />
+
+<img width="1308" height="822" alt="Screenshot 2026-12-06 202824" src="https://github.com/user-attachments/assets/3b83930e-a8b1-4118-a9fa-ad7255d3277b" />
+
+
+**🎯 Page 3 – RFM Analysis**
+- Customer segment distribution.
+- Revenue contribution by segment.
+- Average customer value by segment.
+- Customer count by segment.
+- Average Recency, Frequency, and Monetary scores.
+- Customer churn trends.
+
+<img width="1307" height="822" alt="Screenshot 2026-12-06 202909" src="https://github.com/user-attachments/assets/f3d25b37-0d28-4fe8-8aa5-e7d42a40518d" />
+
+<img width="1315" height="818" alt="Screenshot 2026-12-06 202848" src="https://github.com/user-attachments/assets/77ecf092-9cda-48a9-adca-3630ad43cde3" />
+
 
 ---
 
-## Sample SQL: Handling Mixed Date Formats
+## 📈 Key Performance Indicators (KPIs)
 
-```sql
-SELECT
-    Invoice, StockCode, Description, Quantity,
-    COALESCE(
-        TRY_CONVERT(datetime2, InvoiceDate, 120),
-        TRY_CONVERT(datetime2, InvoiceDate, 105)
-    ) AS InvoiceDate,
-    TRY_CONVERT(decimal(10,2), Price) AS Price,
-    Customer_ID, Country
-INTO dbo.RetailCombined
-FROM dbo.[Year 2009-2010];
+The following DAX measures were developed to monitor business performance.
+
+| KPI | Description |
+|---|---|
+| Total Revenue | Total revenue generated from transactions |
+| Total Customers | Number of unique customers |
+| Churned % | Percentage of customers classified as churned |
+| Average Customer Value | Average monetary value per customer |
+| Customer Segment | Classification based on RFM scores |
+
+---
+
+## ⚙️ Power BI Features & Visualizations
+
+Implemented various Power BI features to improve dashboard usability and interactivity.
+
+- KPI Cards for business performance monitoring.
+- Custom dashboard themes and formatting.
+- Thousand separators for numerical values.
+- Interactive slicers for Month, Quarter, Year, Country, and Segment.
+- Date hierarchy for time-based analysis.
+- Stacked Column Charts for revenue analysis.
+- Line Charts for monthly and quarterly trends.
+- Pie Charts for customer segment contribution.
+- Matrix visuals for detailed performance analysis.
+- Top N filtering for identifying key contributors.
+- Bookmarks and Bookmark Navigator.
+- Customer/Revenue toggle functionality.
+- Page navigation buttons.
+- Clear All Slicers functionality.
+- Text boxes for dashboard descriptions and insights.
+- Custom dashboard background designed using Canva.
+
+---
+
+## 💡 Key Business Insights
+
+The analysis revealed several important business insights:
+
+| Business Metric | Result |
+|---|---:|
+| Total Customers | 5,881 |
+| Total Revenue | Approximately $17M |
+| Customer Churn Rate | 50.86% |
+| Average Customer Value | Approximately $2.95K |
+| Duplicate Records Removed | 32,907 |
+
+**Key Findings:**
+
+1. **Revenue Concentration:** Champions represent approximately 22% of the customer base while contributing close to 68% of total revenue.
+
+2. **Customer Churn:** The overall churn rate of 50.86% highlights a significant customer retention challenge.
+
+3. **Customer Value:** Customer value varies considerably across segments, with Champions contributing substantially more revenue than lower-value segments.
+
+4. **Seasonal Trends:** Revenue shows noticeable seasonal spikes during Q4, indicating stronger purchasing activity during the gifting season.
+
+5. **Retention Opportunities:** RFM segmentation helps identify high-value customers and inactive customers who may require targeted retention strategies.
+
+---
+
+## 📁 Project Structure
+
+```text
+IKEA-Gifting-Customer-Analytics/
+│
+├── 01_Business_Requirements/
+│   └── Business_Requirements_Document.pdf
+│
+├── 02_Dataset/
+│   ├── Online_Retail_1.xlsx
+│   └── Online_Retail_2.xlsx
+│
+├── 03_Excel/
+│   └── Data_Exploration_and_Cleaning.xlsx
+│
+├── 04_SQL/
+│   ├── Database_Creation.sql
+│   ├── Data_Import.sql
+│   ├── Data_Cleaning.sql
+│   └── Data_Exploration.sql
+│
+├── 05_Python/
+│   └── IKEA_RFM_Segmentation.ipynb
+│
+├── 06_PowerBI/
+│   ├── IKEA_Customer_Analytics.pbix
+│   └── EcommerceDashboardData.xlsx
+│
+├── 07_Dashboard_Images/
+│   ├── Home.png
+│   ├── Business_Overview.png
+│   └── RFM_Analysis.png
+│
+└── README.md
 ```
 
-## Sample Python: RFM Scoring
+---
 
-```python
-rfm['R_Score'] = pd.qcut(rfm['Recency'], 5, labels=[5, 4, 3, 2, 1]).astype(int)
-rfm['F_Score'] = pd.qcut(rfm['Frequency'].rank(method='first'), 5, labels=[1, 2, 3, 4, 5]).astype(int)
-rfm['M_Score'] = pd.qcut(rfm['Monetary'], 5, labels=[1, 2, 3, 4, 5]).astype(int)
-```
+## 🚀 How to Reproduce This Project
+
+Follow these steps to recreate the complete project:
+
+1. Download the Online Retail II dataset from the UCI Machine Learning Repository.
+2. Explore and perform initial data validation using Microsoft Excel.
+3. Import both historical datasets into SQL Server.
+4. Execute the SQL scripts to clean, transform, combine, and validate the data.
+5. Export the final cleaned dataset to CSV.
+6. Open the Python Jupyter Notebook and perform RFM segmentation and churn analysis.
+7. Export the final analytical dataset to Excel.
+8. Open the Power BI dashboard file.
+9. Connect the dashboard to the exported Excel dataset.
+10. Refresh the report and explore the interactive dashboard.
 
 ---
 
-## How to Reproduce This Project
+## 📚 Key Learnings
 
-1. Download the Online Retail II dataset from the UCI Machine Learning Repository
-2. Run the SQL scripts in `01_sql` in order to recreate the cleaned `RetailCleaned` table
-3. Export `RetailCleaned` to CSV and run the notebook in `02_python` to generate the segmented dataset
-4. Open the Power BI file in `03_powerbi` and point it to the exported Excel file to refresh
+Through this project, I gained practical experience in:
+
+- Understanding business requirements and translating them into analytical objectives.
+- Cleaning and validating large datasets using Excel and SQL Server.
+- Writing SQL queries for data transformation and exploration.
+- Performing customer segmentation using RFM analysis.
+- Using Python and Pandas for customer analytics.
+- Understanding customer churn and retention metrics.
+- Creating DAX measures and interactive Power BI dashboards.
+- Converting raw transactional data into meaningful business insights.
+- Presenting analytical findings to support business decision-making.
 
 ---
 
-## Connect
+## 👨‍💻 About Me
 
-This project is on my YouTube channel, **Mansi G.**, where I break down real, end to end data analyst projects for freshers and early career professionals. Full build walkthrough video linked above.
+I am an aspiring **Data Analyst** with a strong foundation in SQL, Microsoft Excel, Python, Power BI, and Microsoft Fabric.
 
+I enjoy working with data, solving business problems, building interactive dashboards, and transforming raw datasets into meaningful insights.
+
+I am continuously improving my analytical and technical skills through practical projects.
+
+
+⭐ If you find this project useful, consider giving this repository a star!
+
+#DataAnalytics #DataAnalyst #SQL #Python #Excel #PowerBI #CustomerAnalytics #RFMSegmentation #ChurnAnalysis #BusinessIntelligence
